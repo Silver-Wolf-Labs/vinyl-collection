@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My vinyl collection</title>
+<meta name="claude:search" content="Personal gallery of a 30-record vinyl collection, with cover art, each disc drawn in its real pressing color, and a shelf of spines to pick from. Search, filter by style, sort, and open the full entry for any pressing. Switches between English (default) and Spanish. Includes a timeline by decade, purchases and pressings still to verify. Colección de vinilos, record shelf, Discogs-style catalog.">
+<meta name="description" content="A personal vinyl collection: 30 records, their covers and the real color of every pressing.">
+<meta property="og:title" content="My vinyl collection">
+<meta property="og:description" content="30 records, their covers and the real color of every pressing.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231b1a1d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%232f9be0'/%3E%3Ccircle cx='16' cy='16' r='1.3' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Jost:wght@400..600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131115);--ink:light-dark(#17151a,#f3f0f4);--mut:light-dark(#625d69,#aaa4b1);--line:light-dark(#dedbe1,#36323b);--f:#1f79bd;--fi:#fff;--serif:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;text-wrap:balance}
+section>h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.band,.top,.now,.shelf{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2))}
+.band{padding-block:clamp(48px,7vw,96px)}
+#timeline,#purchases{padding-top:0;scroll-margin-top:clamp(32px,5vw,64px)}
+.lead{color:var(--mut);margin-top:12px;max-width:60ch}
+
+/* disco y funda */
+.pack{position:relative;display:block;aspect-ratio:1;--out:12%}
+.disc{position:absolute;inset:2.5%;border-radius:50%;transform:translateX(var(--out));transition:transform .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 8px 20px rgb(0 0 0/.24)}
+.disc img,.disc svg{position:absolute;inset:0;width:100%;height:100%}
+.disc svg{inset:33.5%;width:33%;height:33%}
+.rot{position:absolute;inset:0;border-radius:50%}
+.sheen{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 18deg,#fff0 0 5%,#fff4 10%,#fff0 16% 52%,#fff3 59%,#fff0 66%);-webkit-mask:radial-gradient(circle,#0000 0 34.5%,#000 35%);mask:radial-gradient(circle,#0000 0 34.5%,#000 35%)}
+.cov{position:absolute;inset:0;width:100%;height:100%;display:block;box-shadow:0 0 0 1px rgb(0 0 0/.1),0 10px 28px rgb(0 0 0/.22)}
+.loose .disc{inset:0;transform:none}
+.loose.seven .disc{inset:15%}
+
+/* idioma */
+.lang{display:flex;border:1.5px solid currentColor;border-radius:99px;overflow:hidden}
+.lang button{min-width:44px;min-height:40px;font-size:15px;text-align:center}
+.lang [aria-pressed=true]{background:var(--fi);color:var(--f)}
+.lang button:focus-visible{outline-offset:-5px}
+
+/* escenario */
+.stage{background:var(--f);color:var(--fi);transition:background-color .6s,color .3s}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;padding-top:18px}
+h1{font:500 clamp(20px,2.2vw,26px)/1.2 var(--serif)}
+nav{margin-left:auto;display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding-block:10px;font-size:16px}
+nav a:hover{text-decoration:underline}
+.now{--w:max(210px,min(34vw,430px,46vh));display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(24px,4vh,48px)}
+#big{width:var(--w);margin-right:calc(var(--w)*.46);transition:opacity .25s}
+#big .pack{--out:46%}
+#big .loose{left:23%}
+#big .rot{animation:spin 16s linear infinite}
+.swap #big{opacity:0}.swap #big .pack{--out:4%}
+@keyframes spin{to{transform:rotate(1turn)}}
+.now h2{font-size:clamp(34px,5vw,68px);margin:6px 0 20px;letter-spacing:-.015em;overflow-wrap:break-word}
+.now .by{font-size:clamp(18px,1.8vw,22px)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;max-width:520px}
+.facts dt{font-size:14px;opacity:.86}
+.facts dd{line-height:1.3}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.acts button,.nav button{min-height:44px;padding:0 20px;border:1.5px solid currentColor;border-radius:99px;transition:background-color .2s,color .2s}
+.acts .main,.acts button:hover{background:var(--fi);color:var(--f);border-color:var(--fi)}
+.acts .sq,.nav .sq{width:44px;padding:0;text-align:center;font-size:20px;line-height:1}
+.shelf{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;padding-top:22px;scrollbar-width:none;border-bottom:14px solid color-mix(in oklab,var(--f),#000 34%);transition:border-color .6s}
+.spine{flex:1 0 32px;height:clamp(180px,28vh,250px);background:var(--c);color:var(--ci);writing-mode:vertical-rl;padding:12px 0;display:flex;align-items:center;font-size:14px;line-height:1.1;box-shadow:inset 1px 0 #fff4,inset -5px 0 6px -4px #0006,0 0 0 1px #0002;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.spine span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-height:100%}
+.spine b{font-weight:600}
+.spine.two{flex:1.5 0 44px}.spine.sev{height:clamp(118px,17vh,150px)}.spine.bare{flex:.5 0 24px}
+.spine:hover{transform:translateY(-8px)}
+.spine[aria-current=true]{transform:translateY(-18px)}
+.spine:focus-visible{outline-offset:-4px}
+
+/* estantería */
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 20px}
+.tools input,.tools select{min-height:46px;border:1px solid var(--line);border-radius:99px;background:var(--bg);padding:0 20px}
+.tools input{flex:1 1 260px}
+.tools select{flex:0 1 auto;padding-right:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.chips button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line)}
+.chips button:hover{border-color:var(--ink)}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips i{font-style:normal;opacity:.72;margin-left:5px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,38vw),1fr));gap:44px clamp(30px,4.4vw,56px);align-items:start;padding-right:clamp(16px,2vw,28px)}
+.card{display:block;width:100%}
+.card:hover .lp{--out:25%}
+.card strong{display:block;font:500 21px/1.15 var(--serif);margin-top:16px}
+.card span.m{display:block;font-size:15px;color:var(--mut);line-height:1.35}
+.card span.a{color:var(--ink);font-size:16px;margin-top:4px}
+.none{padding:40px 0}.none button{text-decoration:underline;min-height:44px}
+
+/* cronología */
+.dec{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px;align-items:center;padding-block:16px;border-top:1px solid var(--line)}
+.dec:first-of-type{margin-top:36px}
+.dec h3{font-size:30px;white-space:nowrap}
+.dec p{font-size:15px;color:var(--mut)}
+.dec ul{list-style:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
+.dec button{display:block;width:100%;font-size:14px;color:var(--mut);transition:transform .25s}
+.dec button:hover{transform:translateY(-5px);color:var(--ink)}
+.dec img,.dec .pack{width:100%;aspect-ratio:1;display:block;margin-bottom:4px}
+.dec img{box-shadow:0 0 0 1px rgb(0 0 0/.12)}
+.dec .disc img{box-shadow:none}.dec .disc,.pic .disc{box-shadow:0 2px 6px rgb(0 0 0/.3)}
+
+/* compras */
+.orders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,80px);margin-top:40px}
+.orders .set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.orders .set img{width:100%;display:block;box-shadow:0 0 0 1px rgb(0 0 0/.12)}
+.orders h3{font-size:26px}
+.orders p{color:var(--mut);margin:4px 0 14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:8px 0;border-top:1px solid var(--line);font-weight:400;text-align:left}
+td{text-align:right;white-space:nowrap;padding-left:16px}
+tr:last-child>*{border-top:2px solid var(--ink);font:500 28px/1.3 var(--serif);padding-top:12px}
+
+/* por verificar */
+.todo{background:var(--f);color:var(--fi);transition:background-color .6s}
+.todo .lead,footer{color:inherit}
+.todo ol{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px)}
+.todo li{border-top:1px solid color-mix(in oklab,var(--fi) 45%,var(--f))}
+.todo li button{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;padding:18px 0;width:100%;height:100%;align-items:start}
+.todo li .pic{width:84px;display:block}.todo li img{display:block;width:100%}
+.todo strong{display:block;font:500 21px/1.15 var(--serif);margin-bottom:6px}
+.todo li button:hover strong{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
+.todo span.q{display:block;line-height:1.4;font-size:16px}.todo span.by{font-weight:600;margin-bottom:4px}
+footer{margin-top:56px;font-size:15px}
+
+/* ficha */
+dialog{width:min(1140px,100vw - 32px);height:min(780px,100dvh - 32px);max-width:none;max-height:none;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:rgb(10 8 12/.72)}
+#ficha article{display:grid;grid-template-columns:5fr 7fr;height:100%}
+.side{background:var(--c);color:var(--ci);display:flex;flex-direction:column;justify-content:center;padding:32px}
+.side .pack{width:70%;--out:40%}
+.side .loose{width:84%;margin-inline:auto}
+.side p{margin-top:28px;font-size:15px;line-height:1.4}
+.body{overflow-y:auto;padding:22px clamp(20px,3.4vw,48px) 48px;overscroll-behavior:contain}
+.nav{display:flex;gap:8px;justify-content:flex-end;position:sticky;top:-22px;margin:-22px 0 0;padding:22px 0 10px;background:var(--bg);z-index:1}
+.nav button{background:var(--bg);border-color:var(--line)}
+.nav button:hover{border-color:var(--ink)}
+.body h2{font-size:clamp(32px,3.6vw,48px);margin:4px 0 26px}
+.body .by{font-size:20px}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.spec div{border-top:1px solid var(--line);padding:10px 0 12px}
+.spec dt{font-size:14px;color:var(--mut)}
+.spec dd{line-height:1.35;overflow-wrap:anywhere}
+.soft{color:var(--mut)}
+.body h3{font-size:24px;margin:32px 0 10px}
+.body .txt p{margin-bottom:12px;max-width:66ch;overflow-wrap:break-word}
+.need{background:var(--c);color:var(--ci);padding:20px 22px 22px;margin-top:30px}
+.need h3{margin:0 0 8px}.need p+p{margin-top:8px}
+.src a{display:inline-block;padding-block:9px;margin-right:22px}
+
+@media(max-width:860px){.todo ol,.orders{grid-template-columns:minmax(0,1fr)}.dec{grid-template-columns:132px minmax(0,1fr)}.dec ul{grid-template-columns:repeat(6,minmax(0,1fr))}.dec h3{font-size:27px}}
+@media(max-width:640px){
+.now{grid-template-columns:minmax(0,1fr);--w:min(58vw,300px);gap:26px}
+.now .t{min-height:300px}nav{gap:16px;order:3;width:100%;margin:0}nav a{font-size:15px}
+.dec{grid-template-columns:minmax(0,1fr);gap:10px}.dec header{display:flex;align-items:baseline;gap:12px}
+dialog{width:100vw;height:100dvh}
+#ficha article{display:block;overflow-y:auto}.body{overflow:visible}
+.side{padding:28px 24px}.side .pack{width:58%}.side p{margin-top:18px}
+
+}
+@media(prefers-reduced-motion:reduce){*,html{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="top">
+    <h1 data-i="h1">My vinyl collection</h1>
+    <nav aria-label="Sections"><a href="#collection" data-i="n1">Collection</a><a href="#timeline" data-i="n2">Timeline</a><a href="#purchases" data-i="n3">Purchases</a><a href="#to-verify" data-i="n4">To verify</a></nav>
+    <div class="lang" id="lang" role="group" aria-label="Language / Idioma"><button data-l="en" lang="en" aria-label="English">EN</button><button data-l="es" lang="es" aria-label="Español">ES</button></div>
+  </div>
+  <div class="now">
+    <button id="big"></button>
+    <div class="t">
+      <div id="info" aria-live="polite"></div>
+      <div class="acts">
+        <button class="main" id="open" data-i="open">Details</button>
+        <button id="rand" data-i="rand">Shuffle</button>
+        <button class="sq" id="prev">←</button>
+        <button class="sq" id="next">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="shelf" id="shelf" role="group"></div>
+</div>
+
+<main>
+<section class="band" id="collection">
+  <h2 data-i="h_col">On the shelf</h2>
+  <p class="lead" data-i="p_col">30 records, 10 of them on colored vinyl. Each disc peeks out in the color of the actual pressing.</p>
+  <div class="tools">
+    <input id="q" type="search" autocomplete="off">
+    <select id="sort"></select>
+  </div>
+  <div class="chips" id="chips" role="group"></div>
+  <div id="grid" aria-live="polite"></div>
+</section>
+
+<section class="band" id="timeline">
+  <h2 data-i="h_time">11 of the 30 albums are from the seventies</h2>
+  <p class="lead" data-i="p_time">Each cover sits in the decade the album came out, whatever the year of this pressing.</p>
+  <div id="decs"></div>
+</section>
+
+<section class="band" id="purchases">
+  <h2 data-i="h_buy">Two purchases, $295.12 in total</h2>
+  <p class="lead" data-i="p_buy">Only these five records have a price on file. Amounts in US dollars.</p>
+  <div class="orders" id="orders"></div>
+</section>
+
+<section class="band todo" id="to-verify">
+  <h2 data-i="h_ver">17 pressings to verify</h2>
+  <p class="lead" data-i="p_ver">The photo each entry is missing, and what it would confirm.</p>
+  <ol id="todo"></ol>
+  <footer data-i="foot">Cover art from Apple Music, Deezer and the Cover Art Archive. All rights belong to their owners.</footer>
+</section>
+</main>
+
+<dialog id="ficha"></dialog>
+
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),N=DISCOS.length;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* idioma: el texto fijo en inglés vive en el HTML; aquí, su versión en español */
+const FIXED={en:{},es:{h1:'Mi colección de vinilos',n1:'Colección',n2:'Cronología',n3:'Compras',n4:'Por verificar',open:'Ver ficha',rand:'Al azar',
+h_col:'La estantería',p_col:'30 discos, 10 de ellos en vinilo de color. Cada disco asoma con el color real del prensado.',
+h_time:'11 de los 30 álbumes son de los setenta',p_time:'Cada portada en la década en que salió el álbum, sea cual sea el año de este prensado.',
+h_buy:'Dos compras, $295.12 en total',p_buy:'Solo estos cinco discos tienen precio registrado. Importes en dólares.',
+h_ver:'17 prensados por verificar',p_ver:'La foto que falta para cerrar cada ficha y lo que permitiría confirmar.',
+foot:'Portadas de Apple Music, Deezer y Cover Art Archive. Los derechos son de sus titulares.'}};
+const marks=[...document.querySelectorAll('[data-i]')];
+marks.forEach(e=>FIXED.en[e.dataset.i]=e.textContent);
+const TXT={
+en:{by:'by',cover:'Cover of',big:'Open details',prev:'Previous record',next:'Next record',shelf:'Record spines',q:'Artist, album, label or catalog no.',ql:'Search the collection',sort:'Sort',fam:'Filter by style',
+ sorts:{n:'Catalog order',a:'Artist',t:'Title',y:'Year, oldest first','-y':'Year, newest first'},
+ fams:{'':'All',rock:'Rock',prog:'Progressive',hh:'Hip-hop',pop:'Pop, soul & disco',alt:'Alternative',jp:'City pop & fusion',color:'Colored vinyl'},
+ facts:['Original year','This edition','Vinyl color','Label'],none:'No records match that search.',clear:'Show all',
+ dec:k=>k+'s',undated:'Undated',recs:n=>n+(n>1?' records':' record'),ship:'Shipping',tax:'Tax',total:'Total',
+ spec:{y:'Original year',ye:'Edition year',p:'Country of pressing',g:'Genre',fm:'Format',c:'Color',obi:'Obi',s:'Label',cat:'Catalog no.',upc:'UPC/EAN',cond:'Condition',st:'Status',mast:'Mastering',pr:'Price (USD)'},
+ need:'Missing to verify',notes:'Notes',ev:'Pressing assessment',src:'Sources',close:'Close',dlg:'Record details',other:'Español'},
+es:{by:'de',cover:'Portada de',big:'Abrir la ficha',prev:'Disco anterior',next:'Disco siguiente',shelf:'Lomos de la colección',q:'Artista, álbum, sello o catálogo',ql:'Buscar en la colección',sort:'Ordenar',fam:'Filtrar por estilo',
+ sorts:{n:'Orden de catálogo',a:'Artista',t:'Título',y:'Año, del más antiguo','-y':'Año, del más reciente'},
+ fams:{'':'Todos',rock:'Rock',prog:'Progresivo',hh:'Hip-hop',pop:'Pop, soul y disco',alt:'Alternativa',jp:'City pop y fusión',color:'Vinilo de color'},
+ facts:['Año original','Esta edición','Color del vinilo','Sello'],none:'Ningún disco coincide con esa búsqueda.',clear:'Ver todos',
+ dec:k=>'Años '+(k<'2'?k.slice(2):k),undated:'Sin fecha',recs:n=>n+(n>1?' discos':' disco'),ship:'Envío',tax:'Impuestos',total:'Total',
+ spec:{y:'Año original',ye:'Año de edición',p:'País de prensado',g:'Género',fm:'Formato',c:'Color',obi:'Obi',s:'Sello',cat:'N.º de catálogo',upc:'UPC/EAN',cond:'Condición',st:'Estado',mast:'Masterización',pr:'Precio (USD)'},
+ need:'Falta para verificar',notes:'Notas',ev:'Evaluación de prensado',src:'Fuentes',close:'Cerrar',dlg:'Ficha del disco',other:'English'}};
+let lang='en',L=TXT.en,D;
+try{if(localStorage.getItem('vinyl-lang')==='es')lang='es'}catch{}
+
+const lum=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+DISCOS.forEach(r=>{const l=lum(r.f),k=x=>[x.id,x.a,x.t,x.y,x.g,x.s,x.cat,x.upc,x.c,x.p,x.fm].join(' ');r.ink=1.05/(l+.05)>=(l+.05)/.056?'#ffffff':'#141216';r.find=plain(k(r)+' '+k({...r,...r.en}))});
+const SETS={es:DISCOS,en:DISCOS.map(r=>({...r,...r.en}))};
+const at=n=>D.findIndex(r=>r.n===n),by=n=>D[at(n)],step=(n,d)=>D[(at(n)+d+N)%N].n;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const vars=r=>`--c:${r.f};--ci:${r.ink}`;
+const cut=(s,n)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s;
+const short=s=>(s||'').replace(/\s*\(.*$/s,'').split(';')[0].trim();
+const thumb=r=>`covers/s/${r.img}`;
+
+const label=r=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="${r.f}"/><circle cx="50" cy="50" r="46.5" fill="none" stroke="${r.ink}" stroke-opacity=".45" stroke-width=".7"/><g fill="${r.ink}" text-anchor="middle" font-family="Jost,sans-serif"><text x="50" y="26" font-size="7.4" font-weight="600">${esc(cut(short(r.t),18))}</text><text x="50" y="35" font-size="5.6">${esc(cut(short(r.a),24))}</text><text x="50" y="74" font-size="5.6">${esc(cut(short(r.cat)||r.id,18))}</text>${r.n===31?'<text x="50" y="83" font-size="5.6">Record 1</text>':''}</g><circle cx="50" cy="50" r="3.4" fill="#0b0a0c"/></svg>`;
+const disc=r=>`<span class="disc"><span class="rot">${r.n===19?`<img src="covers/${r.img}" alt="">`:`<img src="discs/${r.v}.webp" alt="">${label(r)}`}</span>${r.n===19?'':'<i class="sheen"></i>'}</span>`;
+const pack=(r,big)=>`<span class="pack ${r.k}${r.n===19?' seven':''}">${disc(r)}${r.k==='lp'?`<img class="cov" src="${big?'covers/'+r.img:thumb(r)}" alt="${L.cover} ${esc(r.t)}, ${L.by} ${esc(r.a)}"${big?'':' loading="lazy"'}>`:''}</span>`;
+const mini=r=>r.k==='lp'?`<img src="${thumb(r)}" alt="" loading="lazy">`:`<span class="pack loose">${disc(r)}</span>`;
+
+/* escenario y lomos */
+let cur=1,turn=0;
+$('shelf').innerHTML=DISCOS.map(r=>`<button class="spine${/^2LP/.test(r.fm)?' two':''}${r.n===19?' sev':''}${r.n===31?' bare':''}" data-n="${r.n}" style="${vars(r)}" title="${esc(r.a)}, ${esc(r.t)}"><span><b>${esc(short(r.a).replace(/^The /,'').replace('Emerson, Lake & Palmer','ELP'))}</b>&ensp;${esc(short(r.t)||r.t)}</span></button>`).join('');
+const info=r=>{$('info').innerHTML=`<p class="by">${esc(r.a)}</p><h2>${esc(r.t)}</h2><dl class="facts">${[r.y,short(r.ye),short(r.c),r.s].map((v,i)=>v?`<div><dt>${L.facts[i]}</dt><dd>${esc(v)}</dd></div>`:'').join('')}</dl>`};
+const paint=r=>{
+  document.body.style.setProperty('--f',r.f);document.body.style.setProperty('--fi',r.ink);
+  $('big').innerHTML=pack(r,1);info(r);
+};
+const show=async(n,first)=>{
+  cur=n;const me=++turn,sh=$('shelf');let sp;
+  for(const s of sh.children){const on=+s.dataset.n===cur;s.setAttribute('aria-current',on);if(on)sp=s}
+  sh.scrollTo({left:sp.offsetLeft-sh.offsetLeft-sh.clientWidth/2+sp.offsetWidth/2,behavior:first||calm.matches?'auto':'smooth'});
+  if(first)return paint(by(n));
+  $('stage').classList.add('swap');
+  const im=new Image(),r=by(n);im.src=r.img?'covers/'+r.img:`discs/${r.v}.webp`;
+  await Promise.all([im.decode().catch(()=>{}),new Promise(k=>setTimeout(k,calm.matches?0:260))]);
+  if(me!==turn)return;
+  paint(by(n));$('big').offsetWidth;$('stage').classList.remove('swap');
+};
+$('shelf').onclick=e=>{const b=e.target.closest('.spine');if(b)show(+b.dataset.n)};
+$('prev').onclick=()=>show(step(cur,-1));$('next').onclick=()=>show(step(cur,1));
+$('rand').onclick=()=>{let n;do n=D[Math.floor(Math.random()*N)].n;while(n===cur);show(n)};
+$('open').onclick=$('big').onclick=()=>go(cur);
+
+/* estantería */
+const inFam=(r,f)=>!f||(f==='color'?r.v!=='negro':r.fam===f);
+let fam='';
+const cards=()=>{
+  const w=plain($('q').value).split(/\s+/).filter(Boolean),k=$('sort').value||'n';
+  const l=D.filter(r=>inFam(r,fam)&&w.every(x=>r.find.includes(x)));
+  const yr=r=>+r.y||9999;
+  if(k==='a'||k==='t')l.sort((p,q)=>p[k].localeCompare(q[k],lang)||yr(p)-yr(q));
+  if(k==='y')l.sort((p,q)=>yr(p)-yr(q));
+  if(k==='-y')l.sort((p,q)=>(+q.y||0)-(+p.y||0));
+  $('chips').innerHTML=Object.entries(L.fams).map(([i,t])=>`<button data-f="${i}" aria-pressed="${i===fam}">${esc(t)}<i>${D.filter(r=>inFam(r,i)).length}</i></button>`).join('');
+  $('grid').innerHTML=l.map(r=>`<button class="card" data-n="${r.n}">${pack(r)}<strong>${esc(r.t)}</strong><span class="m a">${esc(r.a)}</span><span class="m">${esc([r.y,short(r.c)].filter(Boolean).join(', '))}</span></button>`).join('')||`<p class="none">${L.none} <button id="clear">${L.clear}</button></p>`;
+};
+$('q').oninput=$('sort').onchange=()=>cards();
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){fam=b.dataset.f;cards();$('chips').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+$('grid').addEventListener('click',e=>{if(e.target.id==='clear'){fam='';$('q').value='';cards()}});
+
+/* cronología, compras y por verificar */
+const usd=n=>'$'+n.toFixed(2);
+const sections=()=>{
+  const dec={};D.forEach(r=>(dec[r.y?r.y.slice(0,3)+'0':'z']??=[]).push(r));
+  $('decs').innerHTML=Object.keys(dec).sort().map(k=>`<div class="dec"><header><h3>${k==='z'?L.undated:L.dec(k)}</h3><p>${L.recs(dec[k].length)}</p></header><ul>${dec[k].sort((a,b)=>a.y-b.y).map(r=>`<li><button data-n="${r.n}" aria-label="${esc(r.t)}, ${esc(r.a)}" title="${esc(r.t)}, ${esc(r.a)}">${mini(r)}${r.y||''}</button></li>`).join('')}</ul></div>`).join('');
+  $('orders').innerHTML=ORDENES.map(o=>`<div><div class="set">${o.d.map(n=>`<button data-n="${n}" aria-label="${esc(by(n).t)}">${mini(by(n))}</button>`).join('')}</div><h3>${esc(o.id)}</h3><p>${esc(lang==='en'?o.en.nt:o.nt)}</p><table>${o.d.map(n=>`<tr><th scope="row">${esc(by(n).a)}, ${esc(by(n).t)}</th><td>${esc(by(n).pr)}</td></tr>`).join('')}<tr><th scope="row">${L.ship}</th><td>${usd(o.env)}</td></tr><tr><th scope="row">${L.tax}</th><td>${usd(o.imp)}</td></tr><tr><th scope="row">${L.total}</th><td>${usd(o.tot)}</td></tr></table></div>`).join('');
+  $('todo').innerHTML=D.filter(r=>r.pf).sort((a,b)=>a.pi-b.pi).map(r=>`<li><button data-n="${r.n}"><span class="pic">${mini(r)}</span><span><strong>${esc(r.t)}</strong><span class="q by">${esc(r.a)}</span><span class="q">${esc(r.pf)}</span><span class="q">${esc(r.po)}</span></span></button></li>`).join('');
+};
+
+/* ficha */
+const dlg=$('ficha');
+const go=n=>{location.hash=by(n).id.toLowerCase()};
+for(const i of ['grid','decs','orders','todo'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)go(+b.dataset.n)});
+const doubt=/confirm|probabl|pendiente|pending|verif|evaluar|assess|aparente|apparent|no indicado|not stated|no visible|not visible/i;
+const paras=s=>esc(s).split(/\n|(?<=\.) (?=(?:Nueva evidencia|Evidencia (?:física|adicional)|Runout (?:adicional|reportado|comunicado)|Identificación (?:avanzada|de edición)|Pendiente|Clasificación provisional|Foto adicional|Para (?:la primera|precisar)|Referencias de matrices))/).map(p=>`<p>${p}</p>`).join('');
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return u}};
+const ficha=n=>{
+  const r=by(n),spec=Object.entries(L.spec).filter(([k])=>r[k]);
+  dlg.setAttribute('aria-label',L.dlg);
+  dlg.innerHTML=`<article style="${vars(r)}"><div class="side">${pack(r,1)}${r.imgn?`<p>${esc(r.imgn)}</p>`:''}</div><div class="body"><div class="nav"><button data-swap lang="${lang==='en'?'es':'en'}">${L.other}</button><button class="sq" data-go="${step(n,-1)}" aria-label="${L.prev}">←</button><button class="sq" data-go="${step(n,1)}" aria-label="${L.next}">→</button><button data-close>${L.close}</button></div><p class="by">${esc(r.a)}</p><h2>${esc(r.t)}</h2><dl class="spec">${spec.map(([k,t])=>`<div><dt>${t}</dt><dd${doubt.test(r[k])?' class="soft"':''}>${esc(r[k])}</dd></div>`).join('')}</dl>${r.pf?`<div class="need"><h3>${L.need}</h3><p>${esc(r.pf)}</p><p>${esc(r.po)}</p></div>`:''}<div class="txt">${r.nt?`<h3>${L.notes}</h3>${paras(r.nt)}`:''}${r.ev?`<h3>${L.ev}</h3>${paras(r.ev)}`:''}</div>${r.src||r.srcn?`<h3>${L.src}</h3>${r.srcn?`<p>${esc(r.srcn)}</p>`:''}<p class="src">${(r.src||[]).filter(u=>/^https?:/.test(u)).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</p>`:''}</div></article>`;
+  if(!dlg.open)dlg.showModal();
+  if(cur!==n)show(n);
+};
+dlg.onclick=e=>{
+  const g=e.target.closest('[data-go]');if(g)return go(+g.dataset.go);
+  if(e.target.closest('[data-swap]')){setLang(lang==='en'?'es':'en');dlg.querySelector('[data-swap]').focus();return}
+  if(e.target===dlg||e.target.closest('[data-close]'))dlg.close();
+};
+dlg.onclose=()=>{if(/^#vin-/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch{location.hash='collection'}};
+/* VIN-018 se unió a VIN-009 */
+const route=()=>{const m=/^#vin-(\d{3})$/.exec(location.hash),n=m&&(+m[1]===18?9:+m[1]);if(n&&by(n))ficha(n);else if(dlg.open)dlg.close()};
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'||e.altKey||e.metaKey||e.ctrlKey||/INPUT|SELECT/.test(e.target.tagName))return;
+  const n=step(cur,e.key==='ArrowLeft'?-1:1);e.preventDefault();
+  dlg.open?go(n):show(n);
+});
+
+/* cambio de idioma */
+const setLang=l=>{
+  lang=l;L=TXT[l];D=SETS[l];
+  try{localStorage.setItem('vinyl-lang',l)}catch{}
+  document.documentElement.lang=l;document.title=FIXED[l].h1;
+  marks.forEach(e=>e.textContent=FIXED[l][e.dataset.i]);
+  for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.l===l);
+  const k=$('sort').value||'n';
+  $('sort').innerHTML=Object.entries(L.sorts).map(([v,t])=>`<option value="${v}">${t}</option>`).join('');$('sort').value=k;
+  $('q').placeholder=L.q;
+  for(const [i,t] of Object.entries({q:L.ql,sort:L.sort,chips:L.fam,shelf:L.shelf,big:L.big,prev:L.prev,next:L.next}))$(i).setAttribute('aria-label',t);
+  cards();sections();
+  if($('info').firstChild)info(by(cur));
+  if(dlg.open)ficha(cur);
+};
+$('lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)};
+
+setLang(lang);show(1,true);route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Vinyl collection
+
+A personal gallery of 30 records: cover art, each disc drawn in its real pressing color, and the details of every pressing. English by default, with a switch to Spanish.
+
+**Live site:** https://silver-wolf-labs.github.io/vinyl-collection/
+
+Plain HTML, CSS and JavaScript with no build step.
+
+- `index.html`: the page, its styles and its script
+- `data.js`: the records and purchases, in Spanish with an `en` version of each text
+- `covers/`: cover art (`covers/s/` holds the small versions)
+- `discs/`: the rendered discs
+
+To preview it locally:
+
+```bash
+python3 -m http.server 8000
+```
+
+Cover art comes from Apple Music, Deezer and the Cover Art Archive, and belongs to its respective owners.
