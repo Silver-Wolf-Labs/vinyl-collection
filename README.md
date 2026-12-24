@@ -1,6 +1,6 @@
-# Vinyl collection
+# Fau's Private Stock
 
-A personal gallery of 30 records: cover art, each disc drawn in its real pressing color, and the details of every pressing. English by default, with a switch to Spanish.
+A personal gallery of 30 vinyl records: a Cover Flow to flick through, a timeline from 1967 to 2026, each disc in its real pressing color, and the details of every pressing. English by default, with a switch to Spanish.
 
 **Live site:** https://silver-wolf-labs.github.io/vinyl-collection/
 
