@@ -221,7 +221,7 @@ dialog{width:100vw;height:100dvh}
   <h2 data-i="h_ver">17 pressings to verify</h2>
   <p class="lead" data-i="p_ver">The photo each entry is missing, and what it would confirm.</p>
   <ol id="todo"></ol>
-  <footer data-i="foot">Cover art from Apple Music, Deezer and the Cover Art Archive. All rights belong to their owners.</footer>
+  <footer data-i="foot">Cover art from Apple Music, Deezer and the Cover Art Archive. All rights belong to their owners. The Operation: Doomsday sleeve and the Queen and Plastic Beach discs are photos of this collection.</footer>
 </section>
 </main>
 
@@ -239,7 +239,7 @@ h_col:'La estantería',p_col:'30 discos, 10 de ellos en vinilo de color. Cada di
 h_time:'11 de los 30 álbumes son de los setenta',p_time:'Cada portada en la década en que salió el álbum, sea cual sea el año de este prensado.',
 h_buy:'Dos compras, $295.12 en total',p_buy:'Solo estos cinco discos tienen precio registrado. Importes en dólares.',
 h_ver:'17 prensados por verificar',p_ver:'La foto que falta para cerrar cada ficha y lo que permitiría confirmar.',
-foot:'Portadas de Apple Music, Deezer y Cover Art Archive. Los derechos son de sus titulares.'}};
+foot:'Portadas de Apple Music, Deezer y Cover Art Archive. Los derechos son de sus titulares. La funda de Operation: Doomsday y los discos de Queen y Plastic Beach son fotos de esta colección.'}};
 const marks=[...document.querySelectorAll('[data-i]')];
 marks.forEach(e=>FIXED.en[e.dataset.i]=e.textContent);
 const TXT={
@@ -249,14 +249,14 @@ en:{by:'by',cover:'Cover of',big:'Open details',prev:'Previous record',next:'Nex
  facts:['Original year','This edition','Vinyl color','Label'],none:'No records match that search.',clear:'Show all',
  dec:k=>k+'s',undated:'Undated',recs:n=>n+(n>1?' records':' record'),ship:'Shipping',tax:'Tax',total:'Total',
  spec:{y:'Original year',ye:'Edition year',p:'Country of pressing',g:'Genre',fm:'Format',c:'Color',obi:'Obi',s:'Label',cat:'Catalog no.',upc:'UPC/EAN',cond:'Condition',st:'Status',mast:'Mastering',pr:'Price (USD)'},
- need:'Missing to verify',notes:'Notes',ev:'Pressing assessment',src:'Sources',close:'Close',dlg:'Record details',other:'Español'},
+ box:'Box set with',need:'Missing to verify',notes:'Notes',ev:'Pressing assessment',src:'Sources',close:'Close',dlg:'Record details',other:'Español'},
 es:{by:'de',cover:'Portada de',big:'Abrir la ficha',prev:'Disco anterior',next:'Disco siguiente',shelf:'Lomos de la colección',q:'Artista, álbum, sello o catálogo',ql:'Buscar en la colección',sort:'Ordenar',fam:'Filtrar por estilo',
  sorts:{n:'Orden de catálogo',a:'Artista',t:'Título',y:'Año, del más antiguo','-y':'Año, del más reciente'},
  fams:{'':'Todos',rock:'Rock',prog:'Progresivo',hh:'Hip-hop',pop:'Pop, soul y disco',alt:'Alternativa',jp:'City pop y fusión',color:'Vinilo de color'},
  facts:['Año original','Esta edición','Color del vinilo','Sello'],none:'Ningún disco coincide con esa búsqueda.',clear:'Ver todos',
  dec:k=>'Años '+(k<'2'?k.slice(2):k),undated:'Sin fecha',recs:n=>n+(n>1?' discos':' disco'),ship:'Envío',tax:'Impuestos',total:'Total',
  spec:{y:'Año original',ye:'Año de edición',p:'País de prensado',g:'Género',fm:'Formato',c:'Color',obi:'Obi',s:'Sello',cat:'N.º de catálogo',upc:'UPC/EAN',cond:'Condición',st:'Estado',mast:'Masterización',pr:'Precio (USD)'},
- need:'Falta para verificar',notes:'Notas',ev:'Evaluación de prensado',src:'Fuentes',close:'Cerrar',dlg:'Ficha del disco',other:'English'}};
+ box:'En la misma caja',need:'Falta para verificar',notes:'Notas',ev:'Evaluación de prensado',src:'Fuentes',close:'Cerrar',dlg:'Ficha del disco',other:'English'}};
 let lang='en',L=TXT.en,D;
 try{if(localStorage.getItem('vinyl-lang')==='es')lang='es'}catch{}
 
@@ -272,7 +272,7 @@ const short=s=>(s||'').replace(/\s*\(.*$/s,'').split(';')[0].trim();
 const thumb=r=>`covers/s/${r.img}`;
 
 const label=r=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="${r.f}"/><circle cx="50" cy="50" r="46.5" fill="none" stroke="${r.ink}" stroke-opacity=".45" stroke-width=".7"/><g fill="${r.ink}" text-anchor="middle" font-family="Jost,sans-serif"><text x="50" y="26" font-size="7.4" font-weight="600">${esc(cut(short(r.t),18))}</text><text x="50" y="35" font-size="5.6">${esc(cut(short(r.a),24))}</text><text x="50" y="74" font-size="5.6">${esc(cut(short(r.cat)||r.id,18))}</text>${r.n===31?'<text x="50" y="83" font-size="5.6">Record 1</text>':''}</g><circle cx="50" cy="50" r="3.4" fill="#0b0a0c"/></svg>`;
-const disc=r=>`<span class="disc"><span class="rot">${r.n===19?`<img src="covers/${r.img}" alt="">`:`<img src="discs/${r.v}.webp" alt="">${label(r)}`}</span>${r.n===19?'':'<i class="sheen"></i>'}</span>`;
+const disc=r=>`<span class="disc"><span class="rot">${r.n===19?`<img src="covers/${r.img}" alt="">`:`<img src="discs/${r.v}.webp" alt="">${r.ph?'':label(r)}`}</span>${r.n===19?'':'<i class="sheen"></i>'}</span>`;
 const pack=(r,big)=>`<span class="pack ${r.k}${r.n===19?' seven':''}">${disc(r)}${r.k==='lp'?`<img class="cov" src="${big?'covers/'+r.img:thumb(r)}" alt="${L.cover} ${esc(r.t)}, ${L.by} ${esc(r.a)}"${big?'':' loading="lazy"'}>`:''}</span>`;
 const mini=r=>r.k==='lp'?`<img src="${thumb(r)}" alt="" loading="lazy">`:`<span class="pack loose">${disc(r)}</span>`;
 
@@ -331,12 +331,12 @@ const dlg=$('ficha');
 const go=n=>{location.hash=by(n).id.toLowerCase()};
 for(const i of ['grid','decs','orders','todo'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)go(+b.dataset.n)});
 const doubt=/confirm|probabl|pendiente|pending|verif|evaluar|assess|aparente|apparent|no indicado|not stated|no visible|not visible/i;
-const paras=s=>esc(s).split(/\n|(?<=\.) (?=(?:Nueva evidencia|Evidencia (?:física|adicional)|Runout (?:adicional|reportado|comunicado)|Identificación (?:avanzada|de edición)|Pendiente|Clasificación provisional|Foto adicional|Para (?:la primera|precisar)|Referencias de matrices))/).map(p=>`<p>${p}</p>`).join('');
+const paras=s=>esc(s).split(/\n|(?<=\.) (?=(?:Nueva evidencia|Evidencia (?:física|adicional)|Runout (?:adicional|reportado|comunicado)|Identificación (?:avanzada|de edición)|Pendiente|Clasificación provisional|Foto adicional|Etiqueta (?:azul )?fotografiada|Para (?:la primera|precisar)|Referencias de matrices))/).map(p=>`<p>${p}</p>`).join('');
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return u}};
 const ficha=n=>{
   const r=by(n),spec=Object.entries(L.spec).filter(([k])=>r[k]);
   dlg.setAttribute('aria-label',L.dlg);
-  dlg.innerHTML=`<article style="${vars(r)}"><div class="side">${pack(r,1)}${r.imgn?`<p>${esc(r.imgn)}</p>`:''}</div><div class="body"><div class="nav"><button data-swap lang="${lang==='en'?'es':'en'}">${L.other}</button><button class="sq" data-go="${step(n,-1)}" aria-label="${L.prev}">←</button><button class="sq" data-go="${step(n,1)}" aria-label="${L.next}">→</button><button data-close>${L.close}</button></div><p class="by">${esc(r.a)}</p><h2>${esc(r.t)}</h2><dl class="spec">${spec.map(([k,t])=>`<div><dt>${t}</dt><dd${doubt.test(r[k])?' class="soft"':''}>${esc(r[k])}</dd></div>`).join('')}</dl>${r.pf?`<div class="need"><h3>${L.need}</h3><p>${esc(r.pf)}</p><p>${esc(r.po)}</p></div>`:''}<div class="txt">${r.nt?`<h3>${L.notes}</h3>${paras(r.nt)}`:''}${r.ev?`<h3>${L.ev}</h3>${paras(r.ev)}`:''}</div>${r.src||r.srcn?`<h3>${L.src}</h3>${r.srcn?`<p>${esc(r.srcn)}</p>`:''}<p class="src">${(r.src||[]).filter(u=>/^https?:/.test(u)).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</p>`:''}</div></article>`;
+  dlg.innerHTML=`<article style="${vars(r)}"><div class="side">${pack(r,1)}${r.imgn?`<p>${esc(r.imgn)}</p>`:''}</div><div class="body"><div class="nav"><button data-swap lang="${lang==='en'?'es':'en'}">${L.other}</button><button class="sq" data-go="${step(n,-1)}" aria-label="${L.prev}">←</button><button class="sq" data-go="${step(n,1)}" aria-label="${L.next}">→</button><button data-close>${L.close}</button></div><p class="by">${esc(r.a)}</p><h2>${esc(r.t)}</h2><dl class="spec">${spec.map(([k,t])=>`<div><dt>${t}</dt><dd${doubt.test(r[k])?' class="soft"':''}>${esc(r[k])}</dd></div>`).join('')}${r.set?`<div><dt>${L.box}</dt><dd><a href="#${by(r.set).id.toLowerCase()}">${esc(by(r.set).t)}</a></dd></div>`:''}</dl>${r.pf?`<div class="need"><h3>${L.need}</h3><p>${esc(r.pf)}</p><p>${esc(r.po)}</p></div>`:''}<div class="txt">${r.nt?`<h3>${L.notes}</h3>${paras(r.nt)}`:''}${r.ev?`<h3>${L.ev}</h3>${paras(r.ev)}`:''}</div>${r.src||r.srcn?`<h3>${L.src}</h3>${r.srcn?`<p>${esc(r.srcn)}</p>`:''}<p class="src">${(r.src||[]).filter(u=>/^https?:/.test(u)).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</p>`:''}</div></article>`;
   if(!dlg.open)dlg.showModal();
   if(cur!==n)show(n);
 };

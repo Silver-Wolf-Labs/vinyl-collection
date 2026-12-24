@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript with no build step.
 - `index.html`: the page, its styles and its script
 - `data.js`: the records and purchases, in Spanish with an `en` version of each text
 - `covers/`: cover art (`covers/s/` holds the small versions)
-- `discs/`: the rendered discs
+- `discs/`: the discs, rendered in their pressing color (`queen` and `beach` are made from photos)
 
 To preview it locally:
 
@@ -17,4 +17,4 @@ To preview it locally:
 python3 -m http.server 8000
 ```
 
-Cover art comes from Apple Music, Deezer and the Cover Art Archive, and belongs to its respective owners.
+Cover art comes from Apple Music, Deezer and the Cover Art Archive (*Operation: Doomsday* is a photo of the actual sleeve), and belongs to its respective owners.
