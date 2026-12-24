@@ -17,4 +17,4 @@ To preview it locally:
 python3 -m http.server 8000
 ```
 
-Cover art comes from Apple Music, Deezer and the Cover Art Archive (*Operation: Doomsday* is a photo of the actual sleeve), and belongs to its respective owners.
+Cover art comes from Apple Music, Deezer and the Cover Art Archive (*Operation: Doomsday* and *Plastic Beach* are photos of the actual sleeves), and belongs to its respective owners.
