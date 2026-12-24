@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Fau's Private Stock</title>
-<meta name="claude:search" content="Personal gallery of a 30-record vinyl collection, with cover art, each disc drawn in its real pressing color, and an iPod-style Cover Flow to swipe, drag or scroll through. Search, filter by style and sort by purchase date, artist, album or year; the covers rearrange to match. Open the full entry for any pressing. Switches between English (default) and Spanish. Includes a draggable timeline from 1967 to 2026 that plays through the years like a tuner dial, purchases and pressings still to verify. Colección de vinilos, record shelf, Discogs-style catalog.">
+<meta name="claude:search" content="Personal gallery of a 30-record vinyl collection, with cover art, each disc drawn in its real pressing color, and a shelf of spines that glides, tilts and reflects like Cover Flow as you swipe, drag or scroll it. Search, filter by style and sort by purchase date, artist, album or year; the spines fly to their new places to match. Open the full entry for any pressing. Switches between English (default) and Spanish. Includes a draggable timeline from 1967 to 2026 that plays through the years like a tuner dial, purchases and pressings still to verify. Colección de vinilos, record shelf, Discogs-style catalog.">
 <meta name="description" content="A personal vinyl collection: 30 records, their covers and the real color of every pressing.">
 <meta property="og:title" content="Fau's Private Stock">
 <meta property="og:description" content="30 records, their covers and the real color of every pressing.">
@@ -26,7 +26,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
 a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.band,.top,.now{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2))}
+.band,.top,.now,.picks{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2))}
 .band{padding-block:clamp(48px,7vw,96px)}
 .lead{color:var(--mut);margin-top:12px;max-width:60ch}
 
@@ -54,33 +54,51 @@ h1{font:500 clamp(20px,2.2vw,26px)/1.2 var(--serif)}
 nav{margin-left:auto;display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;text-decoration:none;padding-block:10px;font-size:16px}
 nav a:hover{text-decoration:underline}
-/* cover flow */
-/* orden y filtro del escenario */
-.picks{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:14px 16px 0}
+/* portada grande */
+.stage{--w:max(200px,min(32vw,420px,39vh));--g:clamp(24px,4vw,64px)}
+@media(min-width:641px) and (max-width:900px){.stage{--w:28vw}}
+.now{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--g);align-items:center;padding-block:clamp(16px,2.6vh,36px)}
+#big{position:relative;width:var(--w);aspect-ratio:1;margin-right:calc(var(--w)*.46)}
+#big .pack{--out:46%;position:absolute;inset:0;animation:land .35s ease-out}
+#big .loose{left:23%}
+#big .bye{animation:none;opacity:0;transition:opacity .3s}
+#big .lp .disc{animation:pull .75s cubic-bezier(.2,.8,.2,1)}
+#big .rot{animation:spin 16s linear infinite}
+/* el reflejo del álbum elegido, con su disco, se desvanece en el color del fondo */
+.mir{position:absolute;top:calc(100% + 2px);left:0;width:150%;height:100%;transform:scaleY(-1);pointer-events:none;-webkit-mask:linear-gradient(0deg,#0000006b,#00000024 17%,#0000 34%);mask:linear-gradient(0deg,#0000006b,#00000024 17%,#0000 34%)}
+.mir>span{position:absolute;inset:0 33.333% 0 0}.mir .cov,.mir .disc{box-shadow:none}
+#big .mir .rot{animation:none}#big .seven .disc{inset:30% 15% 0}
+@keyframes land{from{opacity:0}}
+@keyframes pull{from{transform:translateX(3%)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+.now h2{font-size:clamp(32px,4vw,58px);margin:2px 0 14px;letter-spacing:-.015em;overflow-wrap:break-word}
+.now .by{font-size:clamp(18px,1.8vw,22px)}
+
+/* orden y filtro */
+.picks{display:flex;gap:10px;padding-left:calc(max(5vw,16px,(100vw - 1240px)/2) + var(--w)*1.46 + var(--g))}
 .picks label{position:relative;display:block}
 .picks label::after{content:"";position:absolute;right:18px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
 .picks select,.picks button{-webkit-appearance:none;appearance:none;min-height:44px;max-width:100%;padding:0 38px 0 18px;border:1.5px solid currentColor;border-radius:99px;background:transparent;cursor:pointer;font-size:16px;text-overflow:ellipsis}
 .picks button{padding:0 18px}.picks option{color:#17151a;background:#fff}
 [hidden]{display:none!important}
-.flow{--w:clamp(168px,min(35vw,39vh),400px);position:relative;height:calc(var(--w)*1.36 + 34px);overflow:hidden;isolation:isolate;cursor:grab;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-.flow.held,.reel.held{cursor:grabbing}
-.flow:focus-visible{outline:0}.flow:focus-visible .on::after{content:"";position:absolute;inset:-7px;outline:3px solid var(--fi)}
-.alb{position:absolute;top:30px;left:50%;width:var(--w);height:var(--w);margin-left:calc(var(--w)/-2);visibility:hidden;--out:0%}
-.alb .cov{background:var(--c);-webkit-user-drag:none}
-.alb .shade{position:absolute;inset:0;background:#000;opacity:0}
-.alb canvas{position:absolute;top:calc(100% + 2px);left:0;width:100%;height:36%;pointer-events:none}
-.alb.on{--out:34%;cursor:pointer}
-.alb .disc{transition-duration:.35s}.alb.on .disc{transition-duration:.8s}
-.alb .rot{animation:spin 16s linear infinite paused}.alb.on .rot{animation-play-state:running}
-.alb.loose .disc{inset:0;transform:none}.alb.seven .disc{inset:30% 15% 0}
-@keyframes spin{to{transform:rotate(1turn)}}
-.now{text-align:center;padding-bottom:clamp(28px,4.5vh,48px)}
-.now h2{font-size:clamp(32px,4.2vw,56px);margin:2px 0 16px;letter-spacing:-.015em;overflow-wrap:break-word}
-.now .by{font-size:clamp(18px,1.8vw,22px)}
-.facts{display:flex;justify-content:center;gap:12px clamp(28px,4vw,56px)}
+
+/* estantería de lomos con el movimiento y los reflejos del Cover Flow */
+.shelf{--h:clamp(156px,25vh,250px);--r:64px;position:relative;height:calc(var(--h)*1.16 + 14px + var(--r));overflow:hidden;isolation:isolate;cursor:grab;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.shelf.held,.reel.held{cursor:grabbing}
+.shelf::before{content:"";position:absolute;inset:auto 0 0;height:var(--r);background:color-mix(in oklab,var(--f),#000 34%);transition:background-color .6s}
+.spine{position:absolute;left:50%;bottom:var(--r);height:var(--h);visibility:hidden;transform-origin:50% 100%}
+.spine.sev{height:calc(var(--h)*.6)}
+.spine p{position:absolute;inset:0;height:100%;background:var(--c);color:var(--ci);writing-mode:vertical-rl;padding:12px 0;display:flex;align-items:center;font-size:clamp(14px,1.1vw,16px);line-height:1.1;box-shadow:inset 1px 0 #fff4,inset -5px 0 6px -4px #0006,0 0 0 1px #0002}
+.spine span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-height:100%}
+.spine b{font-weight:600}
+.spine .ref{inset:100% 0 auto;transform:scaleY(-1);box-shadow:none;-webkit-mask:linear-gradient(0deg,#000c,#0006 24px,#0000 62px);mask:linear-gradient(0deg,#000c,#0006 24px,#0000 62px);pointer-events:none}
+.spine.on p:first-child{box-shadow:inset 1px 0 #fff6,inset -5px 0 6px -4px #0006,0 0 0 1px #0003,0 6px 26px rgb(0 0 0/.4)}
+.spine .shade{position:absolute;inset:0;background:#000;opacity:0}
+.shelf:focus-visible{outline:0}.shelf:focus-visible .on p:first-child{outline:3px solid var(--fi);outline-offset:3px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;max-width:520px}
 .facts dt{font-size:14px;opacity:.86}
 .facts dd{line-height:1.3}
-.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .acts button,.nav button{min-height:44px;padding:0 20px;border:1.5px solid currentColor;border-radius:99px;transition:background-color .2s,color .2s}
 .acts button:disabled{opacity:.45;cursor:default}
 .acts .main,.acts button:not(:disabled):hover{background:var(--fi);color:var(--f);border-color:var(--fi)}
@@ -204,11 +222,15 @@ dialog::backdrop{background:rgb(10 8 12/.72)}
 
 @media(max-width:860px){.todo ol,.orders{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
-.flow{--w:clamp(168px,min(48vw,39vh),300px)}.alb.on{--out:26%}
-.now h2{margin-bottom:14px}#info{min-height:232px}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}.acts{margin-top:18px}
+.stage{display:flex;flex-direction:column}
+.stage{--w:min(50vw,32vh,260px)}.now{display:contents}.now>*{order:1}
+#big{align-self:center;margin-block:16px 26px}
+.shelf{order:2;--h:clamp(140px,21vh,190px);--r:48px}
+.now .t{order:3;padding:18px max(5vw,16px) 0}.picks{order:4;flex-wrap:wrap;gap:8px;padding:18px max(5vw,16px) 28px}
+.now h2{font-size:32px;margin-bottom:14px}#info{min-height:232px}
+.acts{margin-top:18px}
 nav{gap:16px;order:3;width:100%;margin:0}nav a{font-size:15px}
-.picks{gap:8px}.picks label{flex:1 1 0}.picks select{width:100%;padding:0 32px 0 15px}.picks label::after{right:15px}
+.picks label{flex:1 1 0}.picks select{width:100%;padding:0 32px 0 15px}.picks label::after{right:15px}
 dialog{width:100vw;height:100dvh}
 #ficha article{display:block;overflow-y:auto}.body{overflow:visible}
 .side{padding:28px 24px}.side .pack{width:58%}.side p{margin-top:18px}
@@ -224,21 +246,24 @@ dialog{width:100vw;height:100dvh}
     <nav aria-label="Sections"><a href="#collection" data-i="n1">Collection</a><a href="#timeline" data-i="n2">Timeline</a><a href="#purchases" data-i="n3">Purchases</a><a href="#to-verify" data-i="n4">To verify</a></nav>
     <div class="lang" id="lang" role="group" aria-label="Language / Idioma"><button data-l="en" lang="en" aria-label="English">EN</button><button data-l="es" lang="es" aria-label="Español">ES</button></div>
   </div>
+  <div class="now">
+    <button id="big"></button>
+    <div class="t">
+      <div id="info" aria-live="polite"></div>
+      <div class="acts">
+        <button class="main" id="open" data-i="open">Details</button>
+        <button id="rand" data-i="rand">Shuffle</button>
+        <button class="sq" id="prev">←</button>
+        <button class="sq" id="next">→</button>
+      </div>
+    </div>
+  </div>
   <div class="picks">
     <label><select id="sort2"></select></label>
     <label><select id="fam2"></select></label>
     <button id="qx" hidden></button>
   </div>
-  <div class="flow" id="flow" tabindex="0" role="slider" aria-orientation="horizontal" aria-valuemin="1"></div>
-  <div class="now">
-    <div id="info" aria-live="polite"></div>
-    <div class="acts">
-      <button class="sq" id="prev">←</button>
-      <button class="main" id="open" data-i="open">Details</button>
-      <button id="rand" data-i="rand">Shuffle</button>
-      <button class="sq" id="next">→</button>
-    </div>
-  </div>
+  <div class="shelf" id="shelf" tabindex="0" role="slider" aria-orientation="horizontal" aria-valuemin="1"></div>
 </div>
 
 <main>
@@ -300,14 +325,14 @@ foot:'Portadas de Apple Music, Deezer y Cover Art Archive. Los derechos son de s
 const marks=[...document.querySelectorAll('[data-i]')];
 marks.forEach(e=>FIXED.en[e.dataset.i]=e.textContent);
 const TXT={
-en:{by:'by',cover:'Cover of',prev:'Previous record',next:'Next record',flow:'Albums',q:'Artist, album, label or catalog no.',ql:'Search the collection',sort:'Sort',fam:'Filter by style',
+en:{by:'by',cover:'Cover of',prev:'Previous record',next:'Next record',shelf:'Record spines',big:'Open details',q:'Artist, album, label or catalog no.',ql:'Search the collection',sort:'Sort',fam:'Filter by style',
  sorts:{n:'Date purchased',a:'Artist, A–Z','-a':'Artist, Z–A',t:'Album, A–Z','-t':'Album, Z–A',y:'Release year, oldest first','-y':'Release year, newest first'},
  fams:{'':'All styles',rock:'Rock',prog:'Progressive',hh:'Hip-hop',pop:'Pop, soul & disco',alt:'Alternative',jp:'City pop & fusion',color:'Colored vinyl'},
  facts:['Original year','This edition','Vinyl color','Label'],none:'No records match that search.',clear:'Show all',
  dec:k=>k+'s',undated:'Undated',play:'Play',pause:'Pause',year:'Timeline',gap:y=>`Nothing from ${y}`,gap2:'Keep going, the next record is on its way.',ship:'Shipping',tax:'Tax',total:'Total',
  spec:{y:'Original year',ye:'Edition year',p:'Country of pressing',g:'Genre',fm:'Format',c:'Color',obi:'Obi',s:'Label',cat:'Catalog no.',upc:'UPC/EAN',cond:'Condition',st:'Status',mast:'Mastering',pr:'Price (USD)'},
  box:'Box set with',need:'Missing to verify',notes:'Notes',ev:'Pressing assessment',src:'Sources',close:'Close',dlg:'Record details',other:'Español'},
-es:{by:'de',cover:'Portada de',prev:'Disco anterior',next:'Disco siguiente',flow:'Álbumes',q:'Artista, álbum, sello o catálogo',ql:'Buscar en la colección',sort:'Ordenar',fam:'Filtrar por estilo',
+es:{by:'de',cover:'Portada de',prev:'Disco anterior',next:'Disco siguiente',shelf:'Lomos de la colección',big:'Abrir la ficha',q:'Artista, álbum, sello o catálogo',ql:'Buscar en la colección',sort:'Ordenar',fam:'Filtrar por estilo',
  sorts:{n:'Fecha de compra',a:'Artista, A–Z','-a':'Artista, Z–A',t:'Álbum, A–Z','-t':'Álbum, Z–A',y:'Año de lanzamiento, más antiguos','-y':'Año de lanzamiento, más recientes'},
  fams:{'':'Todos los estilos',rock:'Rock',prog:'Progresivo',hh:'Hip-hop',pop:'Pop, soul y disco',alt:'Alternativa',jp:'City pop y fusión',color:'Vinilo de color'},
  facts:['Año original','Esta edición','Color del vinilo','Sello'],none:'Ningún disco coincide con esa búsqueda.',clear:'Ver todos',
@@ -333,68 +358,71 @@ const disc=r=>`<span class="disc"><span class="rot">${r.n===19?`<img src="covers
 const pack=(r,big)=>`<span class="pack ${r.k}${r.n===19?' seven':''}">${disc(r)}${r.k==='lp'?`<img class="cov" src="${big?'covers/'+r.img:thumb(r)}" alt="${L.cover} ${esc(r.t)}, ${L.by} ${esc(r.a)}"${big?'':' loading="lazy"'}>`:''}</span>`;
 const mini=r=>r.k==='lp'?`<img src="${thumb(r)}" alt="" loading="lazy">`:`<span class="pack loose">${disc(r)}</span>`;
 
-/* cover flow: Q es la lista visible (n de disco), p la posición en ella y t el destino.
-   Con lista larga da la vuelta; con pocos discos tiene principio y fin. */
+/* estantería de lomos con el movimiento del Cover Flow. Q es la lista visible (n de disco),
+   p la posición en ella y t el destino. Con lista larga da la vuelta; con pocos discos tiene principio y fin. */
 let Q=DISCOS.map(r=>r.n),M=N,loop=true,cur=Q[0],mix=0;
 const step=(n,d)=>{const l=Q.includes(n)?Q:DISCOS.map(r=>r.n),k=l.length;return l[(l.indexOf(n)+d+k)%k]};
-const flow=$('flow'),stage=$('stage'),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mod=i=>((i%M)+M)%M,fit=k=>loop?k:clamp(k,0,M-1);
-flow.innerHTML=DISCOS.map((r,i)=>`<div class="alb ${r.k}${r.n===19?' seven':''}" data-i="${i}" style="${vars(r)}">${r.k==='lp'?'<img class="cov" alt="" draggable="false"><i class="shade"></i>':disc(r)}<canvas width="240" height="86"></canvas></div>`).join('');
-const albs=[...flow.children].map((el,i)=>({el,r:DISCOS[i],img:el.querySelector('.cov'),shade:el.querySelector('.shade'),cv:el.lastChild,ix:i,d:0,o:0}));
-const alb=n=>albs.find(a=>a.r.n===n);
-let p=0,v=0,t=0,om=9,run=0,here=0,then=0,mid=-1,tone=-1,held=null,visit=0,S={};
+const shelf=$('shelf'),stage=$('stage'),big=$('big'),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mod=i=>((i%M)+M)%M,fit=k=>loop?k:clamp(k,0,M-1);
+const thick=r=>/^2LP/.test(r.fm)?1.45:r.n===31?.72:1;   // los dobles, más gruesos; el que no tiene funda, más fino
+shelf.innerHTML=DISCOS.map((r,i)=>{const x=`<span><b>${esc(short(r.a).replace(/^The /,'').replace('Emerson, Lake & Palmer','ELP'))}</b>&ensp;${esc(short(r.t)||r.t)}</span>`;return `<div class="spine${r.n===19?' sev':''}" data-i="${i}" style="${vars(r)}" title="${esc(r.a)}, ${esc(r.t)}"><p>${x}</p><p class="ref" aria-hidden="true">${x}</p><i class="shade"></i></div>`}).join('');
+const lomos=[...shelf.children].map((el,i)=>({el,r:DISCOS[i],w:thick(DISCOS[i]),shade:el.lastChild,ix:i,u:0,d:0,o:0}));
+const FULL=lomos.reduce((x,a)=>x+a.w,0),TILT=36,PUSH=.5;
+let p=0,v=0,t=0,om=9,run=0,here=0,then=0,tone=-1,held=null,visit=0,S={},C=[],LEN=0;
 
-const info=r=>{$('info').innerHTML=`<p class="by">${esc(r.a)}</p><h2>${esc(r.t)}</h2><dl class="facts">${[r.y,short(r.ye),short(r.c),r.s].map((v,i)=>v?`<div><dt>${L.facts[i]}</dt><dd>${esc(v)}</dd></div>`:'').join('')}</dl>`};
-const tint=(e,r)=>{e.style.setProperty('--f',r.f);e.style.setProperty('--fi',r.ink)};
-/* el reflejo se dibuja una sola vez, ya desvanecido, y sirve sobre cualquier color */
-const mirror=(a,im)=>{
-  const x=a.cv.getContext('2d'),g=x.createLinearGradient(0,0,0,86),k=a.r.n===19?.7:1;
-  x.scale(1,-1);x.drawImage(im,120-120*k,-240*k,240*k,240*k);x.setTransform(1,0,0,1,0,0);
-  g.addColorStop(0,'rgb(0 0 0/.42)');g.addColorStop(.5,'rgb(0 0 0/.13)');g.addColorStop(1,'rgb(0 0 0/0)');
-  x.globalCompositeOperation='destination-in';x.fillStyle=g;x.fillRect(0,0,240,86);
-};
-const load=a=>{
-  if(a.ok)return;a.ok=1;
-  const im=a.img||new Image();im.addEventListener('load',()=>mirror(a,im),{once:true});
-  im.src=a.img?thumb(a.r):a.r.img?'covers/'+a.r.img:`discs/${a.r.v}.webp`;
+/* C: centro de cada lomo en la balda, medido en grosores */
+const rack=()=>{let x=0;C=Q.map(n=>{const w=thick(by(n)),c=x+w/2;x+=w;return c});LEN=x};
+const spot=q=>{
+  if(!loop){const k=clamp(q,0,M-1),f=Math.floor(k),b=Math.min(f+1,M-1);return C[f]+(C[b]-C[f])*(k-f)+q-k}
+  const f=Math.floor(q),a=mod(f),b=mod(f+1);return C[a]+(C[b]+(b<a?LEN:0)-C[a])*(q-f);
 };
 const size=()=>{
-  const W=flow.clientWidth,w=albs[0].el.offsetWidth,slim=W<w*3;
-  S={w,gap:w*(slim?.78:.94),by:w*(slim?.2:.25),drag:w*.6,far:Math.min(N/2-1,Math.ceil((W/2-w*.6)/(w*(slim?.2:.25)))+1)};
-  loop=M/2>S.far;
+  const W=shelf.clientWidth,by=Math.max(W<640?40:42,W/(FULL-2+2*PUSH));
+  S={W,by,edge:(W/2)/by+1};loop=M>1&&LEN/2+PUSH>S.edge+.1;
+  for(const a of lomos){const w=Math.round(a.w*by/Math.cos(TILT*Math.PI/180)*.98);a.el.style.width=w+'px';a.el.style.marginLeft=-w/2+'px'}
+};
+const info=r=>{$('info').innerHTML=`<p class="by">${esc(r.a)}</p><h2>${esc(r.t)}</h2><dl class="facts">${[r.y,short(r.ye),short(r.c),r.s].map((v,i)=>v?`<div><dt>${L.facts[i]}</dt><dd>${esc(v)}</dd></div>`:'').join('')}</dl>`};
+const tint=(e,r)=>{e.style.setProperty('--f',r.f);e.style.setProperty('--fi',r.ink)};
+const face=r=>{
+  for(const o of big.children)if(!o.classList.contains('bye')){o.classList.add('bye');setTimeout(()=>o.remove(),320)}
+  const x=pack(r).replace(' loading="lazy"','');
+  big.insertAdjacentHTML('beforeend',x);
+  big.lastChild.insertAdjacentHTML('beforeend',`<span class="mir" aria-hidden="true"><span>${x.replace(/^<span[^>]*>|<\/span>$/g,'').replace(/alt="[^"]*"/,'alt=""')}</span></span>`);
+  info(r);tint(stage,r);
 };
 const draw=()=>{
-  const {w}=S,e=mix*mix*(3-2*mix);
-  for(const a of albs){
-    const s=a.el.style;let d=a.d;
-    if(a.ix>=0){d=a.ix-p;if(loop){d=mod(d);if(d>M/2)d-=M}d+=a.o*e;a.d=d}
-    const n=Math.abs(d);
-    if(n>S.far||a.ix<0&&!e){if(a.vis){a.vis=0;s.visibility='hidden'}continue}
-    if(!a.vis){a.vis=1;s.visibility='visible';load(a)}
-    const k=clamp(d,-1,1),m=Math.abs(k),z=200-Math.round(n*4)-(a.ix<0?100:0),fade=a.ix<0?e:1;
-    s.transform=`translate3d(${(k*S.gap+(d-k)*S.by).toFixed(2)}px,${((1-fade)*w*.25).toFixed(1)}px,0) perspective(${(w*2.6).toFixed(0)}px) translateZ(${(-m*w*.34).toFixed(2)}px) rotateY(${(-k*66).toFixed(2)}deg)`;
+  const {by:B,W,edge}=S,e=mix*mix*(3-2*mix),now=M?spot(p):0;
+  for(const a of lomos){
+    const s=a.el.style;let {u,d}=a;
+    if(a.ix>=0){
+      d=a.ix-p;u=C[a.ix]-now;
+      if(loop){d=mod(d);if(d>M/2)d-=M;u=((u%LEN)+LEN)%LEN;if(u>LEN/2)u-=LEN}
+      d+=a.o*e;u+=a.o*e;a.u=u;a.d=d;
+    }
+    const k=clamp(d,-1,1),m=Math.abs(k),x=u+k*PUSH;
+    if(Math.abs(x)>edge||a.ix<0&&!e){if(a.vis){a.vis=0;s.visibility='hidden'}continue}
+    if(!a.vis){a.vis=1;s.visibility='visible'}
+    const z=200-Math.round(Math.abs(d)*4)-(a.ix<0?100:0),fade=a.ix<0?e:1;
+    s.transform=`translate3d(${(x*B).toFixed(2)}px,${((1-fade)*46).toFixed(1)}px,0) perspective(420px) rotateY(${(-k*TILT).toFixed(2)}deg) scale(${(1.15-.15*m).toFixed(4)})`;
     if(a.fade!==fade)s.opacity=a.fade=fade;
     if(a.z!==z)s.zIndex=a.z=z;
-    if(a.shade)a.shade.style.opacity=(m*.2).toFixed(3);
+    a.shade.style.opacity=(m*.16).toFixed(3);
   }
   if(!M)return;
+  /* a toda velocidad, portada, ficha y color esperan: así nada parpadea */
   const c=Q[mod(Math.round(fit(p)))];
-  if(c!==mid){mid=c;info(by(c))}
-  /* a toda velocidad el color espera: así el fondo no parpadea */
-  if(c!==tone&&Math.abs(v)<3.5){tone=c;tint(stage,by(c))}
+  if(c!==tone&&Math.abs(v)<4.5){tone=c;face(by(c))}
 };
-/* al llegar: portada en alta y el disco sale de la funda */
-const arrive=async()=>{
-  here=1;
-  const me=++visit,a=alb(Q[mod(t)]),r=a.r,ok=im=>im.decode().catch(()=>{});
+/* al llegar: portada en alta resolución */
+const arrive=()=>{
+  here=1;const me=++visit,r=by(Q[mod(t)]);
+  if(tone!==r.n){tone=r.n;face(r)}
   tint(document.body,r);$('info').removeAttribute('aria-busy');
-  for(const b of albs)if(b!==a&&b.img){b.el.querySelector('.disc')?.remove();if(b.hi&&!b.vis){b.hi=0;b.img.src=thumb(b.r)}}
-  if(a.img&&!a.hi){const im=new Image();im.src='covers/'+r.img;ok(im).then(()=>{if(me===visit&&im.naturalWidth){a.hi=1;a.img.src=im.src}})}
-  if(a.img&&!a.el.querySelector('.disc')){a.el.insertAdjacentHTML('afterbegin',disc(r));await ok(a.el.querySelector('.disc img'))}
-  if(me!==visit)return;
-  a.el.offsetWidth;a.el.classList.add('on');
+  lomos.find(a=>a.r.n===r.n).el.classList.add('on');
+  if(r.k!=='lp')return;
+  const im=new Image();im.src='covers/'+r.img;im.decode().then(()=>{const c=big.querySelector('.pack:not(.bye) .cov');if(me===visit&&c)c.src=im.src}).catch(()=>{});
 };
 const rest=()=>{if(!M)return;p=t=mod(t);v=0;draw();if(!here)arrive()};
-const leave=()=>{here=0;visit++;flow.querySelector('.on')?.classList.remove('on');$('info').setAttribute('aria-busy','true')};
+const leave=()=>{here=0;visit++;shelf.querySelector('.on')?.classList.remove('on');$('info').setAttribute('aria-busy','true')};
 const tick=now=>{
   const dt=Math.min((now-then)/1000,.034);then=now;mix=Math.max(0,mix-dt/.85);
   if(!held?.go){
@@ -415,7 +443,7 @@ const wake=()=>{
 const aim=(k,w=9,now)=>{
   if(!M)return;
   t=k=fit(k);om=w;
-  if(Number.isInteger(k)){const r=by(Q[mod(k)]);cur=r.n;flow.setAttribute('aria-valuenow',mod(k)+1);flow.setAttribute('aria-valuetext',`${r.t}, ${r.a}`)}
+  if(Number.isInteger(k)){const r=by(Q[mod(k)]);cur=r.n;shelf.setAttribute('aria-valuenow',mod(k)+1);shelf.setAttribute('aria-valuetext',`${r.t}, ${r.a}`)}
   if(now||calm.matches&&Number.isInteger(k)){cancelAnimationFrame(run);run=0;leave();p=t;v=0;rest()}else wake();
 };
 const near=i=>{if(!loop)return i;const b=Math.round(t),d=mod(i-b);return b+(d>M/2?d-M:d)};
@@ -423,86 +451,93 @@ const move=d=>{const k=Math.round(t)+d;loop||k>=0&&k<M?aim(k):aim(k<0?M-1:0,5.4)
 /* nueva lista: cada portada vuela de su sitio anterior al nuevo */
 const deal=q=>{
   if(q.join()===Q.join())return;
-  const side=S.far+1.5;
-  Q=q;M=q.length;loop=M/2>S.far;p=t=v=0;mix=calm.matches?0:1;
-  for(const a of albs){
-    const was=a.vis&&a.ix>=0,d0=a.d;a.ix=q.indexOf(a.r.n);a.o=0;
-    if(a.ix<0){if(!was)a.d=99;continue}
-    let d=a.ix;if(loop&&d>M/2)d-=M;
-    if(was||Math.abs(d)<=S.far)a.o=(was?d0:Math.sign(d||1)*side)-clamp(d,-side,side);
+  const side=S.edge+1;
+  Q=q;M=q.length;rack();loop=M>1&&LEN/2+PUSH>S.edge+.1;p=t=v=0;mix=calm.matches?0:1;
+  for(const a of lomos){
+    const was=a.vis&&a.ix>=0,u0=a.u;a.ix=q.indexOf(a.r.n);a.o=0;
+    if(a.ix<0){if(!was)a.u=99;continue}
+    let u=C[a.ix]-C[0];if(loop&&u>LEN/2)u-=LEN;
+    if(was||Math.abs(u)<=S.edge)a.o=(was?u0:Math.sign(u||1)*side)-clamp(u,-side,side);
   }
-  flow.setAttribute('aria-valuemax',M);
-  for(const i of ['prev','next','rand'])$(i).disabled=M<2;$('open').disabled=!M;
-  mid=-1;
+  shelf.setAttribute('aria-valuemax',M);
+  for(const i of ['prev','next','rand'])$(i).disabled=M<2;$('open').disabled=big.disabled=!M;
+  tone=-1;
   if(M)return aim(0,9,calm.matches);
-  $('info').innerHTML=`<p class="by">${L.none}</p>`;draw();wake();
+  $('info').innerHTML=`<p class="by">${L.none}</p>`;for(const o of big.children)o.classList.add('bye');draw();wake();
 };
 const show=(n,now)=>{if(!Q.includes(n))return;const k=near(Q.indexOf(n));aim(k,Math.abs(k-p)>3?5.4:9,now)};
 
 /* dedo o ratón: arrastrar, soltar con impulso, tocar una portada */
-flow.addEventListener('pointerdown',e=>{
+shelf.addEventListener('pointerdown',e=>{
   if(e.button||held)return;
   held={id:e.pointerId,x:e.clientX,p,go:0,was:run&&!here,log:[[e.timeStamp,p]]};
   if(run&&!here){t=p;v=0}
 });
-flow.addEventListener('pointermove',e=>{
+shelf.addEventListener('pointermove',e=>{
   if(!held||e.pointerId!==held.id)return;
   const dx=e.clientX-held.x;
-  if(!held.go){if(Math.abs(dx)<6)return;held.go=1;held.x=e.clientX;held.p=p;held.log=[[e.timeStamp,p]];try{flow.setPointerCapture(e.pointerId)}catch{}flow.classList.add('held');wake();return}
-  p=held.p-dx/S.drag;if(p!==fit(p))p=fit(p)+(p-fit(p))*.35;held.log.push([e.timeStamp,p]);
+  if(!held.go){if(Math.abs(dx)<6)return;held.go=1;held.x=e.clientX;held.p=p;held.log=[[e.timeStamp,p]];try{shelf.setPointerCapture(e.pointerId)}catch{}shelf.classList.add('held');wake();return}
+  p=held.p-dx/S.by;if(p!==fit(p))p=fit(p)+(p-fit(p))*.35;held.log.push([e.timeStamp,p]);
   while(held.log.length>2&&e.timeStamp-held.log[0][0]>90)held.log.shift();
   const [t0,p0]=held.log[0];v=e.timeStamp>t0?(p-p0)/(e.timeStamp-t0)*1000:0;
 });
 const drop=e=>{
   if(!held||e.pointerId!==held.id)return;
-  const h=held;held=null;flow.classList.remove('held');
+  const h=held;held=null;shelf.classList.remove('held');
   if(h.go){
     if(e.timeStamp-h.log.at(-1)[0]>90)v=0;
-    v=clamp(v,-32,32);flow.skip=e.timeStamp;
-    aim(Math.round(p+v*.36),Math.abs(v)>1.5?5.4:9);
-  }else if(h.was||!Number.isInteger(t)){flow.skip=e.timeStamp;aim(Math.round(p))}
+    v=clamp(v,-30,30);shelf.skip=e.timeStamp;
+    aim(Math.round(p+v*.18),Math.abs(v)>2?6.5:9);
+  }else if(h.was||!Number.isInteger(t)){shelf.skip=e.timeStamp;aim(Math.round(p))}
 };
-for(const k of ['pointerup','pointercancel'])flow.addEventListener(k,drop);
-flow.addEventListener('dragstart',e=>e.preventDefault());
-flow.addEventListener('click',e=>{
-  if(e.timeStamp-(flow.skip??-1e3)<80)return;
-  const b=e.target.closest('.alb');if(!b)return;
+for(const k of ['pointerup','pointercancel'])shelf.addEventListener(k,drop);
+shelf.addEventListener('dragstart',e=>e.preventDefault());
+shelf.addEventListener('click',e=>{
+  if(e.timeStamp-(shelf.skip??-1e3)<80)return;
+  const b=e.target.closest('.spine');if(!b)return;
   const n=DISCOS[b.dataset.i].n;if(!Q.includes(n))return;n===cur?go(n):show(n);
 });
 
 /* rueda: de lado siempre pasa discos; la rueda con muescas de un ratón también.
    El gesto vertical de un trackpad sigue moviendo la página. */
-let wAt=-1e3,wMode='',wStep=0,wEnd;
+let wAt=-1e3,wMode='',wStep=-1e3,wSum=0,wGap=0,wEnd;
 const wide=e=>Math.abs(e.deltaX)>Math.abs(e.deltaY);
 const notched=e=>e.deltaMode===1||!!e.deltaY&&(!Number.isInteger(e.deltaY)||Math.abs(e.wheelDeltaY||0)%120===0);
 addEventListener('wheel',e=>{
-  if(e.timeStamp-wAt>220)wMode=!flow.contains(e.target)?'out':wide(e)?'pan':notched(e)&&(loop||fit(Math.round(t)+Math.sign(e.deltaY))!==Math.round(t))?'step':'';
+  if(e.timeStamp-wAt>220)wMode=!shelf.contains(e.target)?'out':wide(e)?'pan':notched(e)&&(loop||fit(Math.round(t)+Math.sign(e.deltaY))!==Math.round(t))?'step':'';
   else if(!wMode&&Math.abs(e.deltaX)>3&&Math.abs(e.deltaX)>2*Math.abs(e.deltaY))wMode='pan';
-  wAt=e.timeStamp;
+  wGap=e.timeStamp-wAt;wAt=e.timeStamp;
 },{capture:true,passive:true});
-flow.addEventListener('wheel',e=>{
+shelf.addEventListener('wheel',e=>{
   if(e.ctrlKey||wMode!=='pan'&&wMode!=='step')return;
   if(e.cancelable)e.preventDefault();
   if(held)return;
   if(wMode==='step'){
-    if(e.timeStamp-wStep<55||!e.deltaY)return;wStep=e.timeStamp;
-    return aim(Math.round(t)+Math.sign(e.deltaY)*clamp(Math.round(Math.abs(e.wheelDeltaY||0)/120),1,3));
+    /* un clic de la rueda = un disco. Algunos ratones mandan una ráfaga de eventos por clic:
+       dentro de la misma ráfaga hace falta recorrido y tiempo para pasar otro */
+    const y=e.deltaY*(e.deltaMode===1?33:1),wait=e.timeStamp-wStep;
+    if(wGap>110||Math.sign(y)!==Math.sign(wSum))wSum=0;
+    const first=!wSum;wSum+=y;
+    if(first?wait<150:wait<240||Math.abs(wSum)<100)return;
+    wStep=e.timeStamp;wSum=Math.sign(y)*.01;
+    return aim(Math.round(t)+Math.sign(y));
   }
-  aim(t+e.deltaX*(e.deltaMode===1?16:1)/Math.max(S.drag,120),16);
+  aim(t+clamp(e.deltaX*(e.deltaMode===1?16:1),-90,90)/130,14);
   clearTimeout(wEnd);wEnd=setTimeout(()=>{if(!held)aim(Math.round(t))},110);
 },{passive:false});
-flow.addEventListener('keydown',e=>{
+shelf.addEventListener('keydown',e=>{
   const k={Home:()=>show(Q[0]),End:()=>show(Q[M-1]),Enter:()=>go(cur),' ':()=>go(cur)}[e.key];
   if(k){e.preventDefault();k()}
 });
-flow.onfocus=()=>$('info').setAttribute('aria-live','off');flow.onblur=()=>$('info').setAttribute('aria-live','polite');
-new ResizeObserver(()=>{size();draw()}).observe(flow);
-addEventListener('load',()=>setTimeout(()=>albs.forEach(load),400));
+shelf.onfocus=()=>$('info').setAttribute('aria-live','off');shelf.onblur=()=>$('info').setAttribute('aria-live','polite');
+new ResizeObserver(()=>{size();draw()}).observe(shelf);
+/* portadas y discos listos antes de que haga falta enseñarlos */
+addEventListener('load',()=>setTimeout(()=>{for(const u of new Set(DISCOS.flatMap(r=>[r.k==='lp'&&thumb(r),r.n!==19&&`discs/${r.v}.webp`])))if(u)new Image().src=u},400));
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('rand').onclick=()=>{let n;do n=Q[Math.floor(Math.random()*M)];while(n===cur);show(n)};
-$('open').onclick=()=>go(cur);
+$('open').onclick=big.onclick=()=>go(cur);
 
-/* orden y filtros: una sola lista para el cover flow y la estantería.
+/* orden y filtros: una sola lista para los lomos y la cuadrícula.
    DISCOS ya viene en el orden por defecto (fecha de compra). */
 const inFam=(r,f)=>!f||(f==='color'?r.v!=='negro':r.fam===f);
 const key=s=>plain(s).replace(/^(the|a|an) /,'').replace(/[^a-z0-9 ]/g,'');   // como en el iPod: sin «The» ni «A»
@@ -702,14 +737,14 @@ const setLang=l=>{
   $('sort').innerHTML=$('sort2').innerHTML=Object.entries(L.sorts).map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
   $('fam2').innerHTML=Object.entries(L.fams).map(([v,t])=>`<option value="${v}">${esc(t)}${v?` (${D.filter(r=>inFam(r,v)).length})`:''}</option>`).join('');
   $('q').placeholder=L.q;
-  for(const [i,t] of Object.entries({q:L.ql,sort:L.sort,sort2:L.sort,fam2:L.fam,chips:L.fam,flow:L.flow,prev:L.prev,next:L.next}))$(i).setAttribute('aria-label',t);
+  for(const [i,t] of Object.entries({q:L.ql,sort:L.sort,sort2:L.sort,fam2:L.fam,chips:L.fam,shelf:L.shelf,big:L.big,prev:L.prev,next:L.next}))$(i).setAttribute('aria-label',t);
   cards();sections();times();
-  if($('info').firstChild&&M){info(by(mid));flow.setAttribute('aria-valuetext',`${by(cur).t}, ${by(cur).a}`)}
+  if($('info').firstChild&&M){info(by(tone));shelf.setAttribute('aria-valuetext',`${by(cur).t}, ${by(cur).a}`)}
   if(dlg.open)ficha(open);
 };
 $('lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)};
 
-setLang(lang);flow.setAttribute('aria-valuemax',N);size();show(Q[0],true);route();
+setLang(lang);rack();shelf.setAttribute('aria-valuemax',N);size();show(Q[0],true);route();
 }
 </script>
 </body>
